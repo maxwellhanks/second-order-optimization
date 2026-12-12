@@ -1,0 +1,33 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# venv
+.venv/
+venv/
+
+# jupyter
+.ipynb_checkpoints/
+
+# experiment outputs
+results/figures/*
+results/tables/*
+!results/README.md
+
+# checkpoints
+*.pt
+*.pth
+*.ckpt
+
+# Local config
+.env
+.DS_Store
+
+# LaTeX files
+*.aux
+*.log
+*.synctex.gz
+*.out
