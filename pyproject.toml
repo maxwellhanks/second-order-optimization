@@ -15,6 +15,19 @@ depencies = [
     "matplotlib>=3.8",
 ]
 
+[project.optional-dependencies]
+ml = [
+    "torch>=2.5",
+    "scikit-learn>=1.4",
+]
+
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
