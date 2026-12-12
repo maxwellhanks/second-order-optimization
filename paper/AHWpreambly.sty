@@ -1,0 +1,466 @@
+\ProvidesPackage{AHWpreamble}
+
+\usepackage[utf8]{inputenc}
+\usepackage{blindtext}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{mathtools}
+\usepackage{makeidx}
+\usepackage{amsthm}  %Math envs
+\usepackage{amssymb} %Fonts
+\usepackage{bbm}
+\usepackage[nomath,notext]{kpfonts} %variants for greek letters
+\usepackage{mathrsfs}
+%\usepackage{ mathabx } % widecheck
+\usepackage{enumitem}
+\usepackage{bigints}
+\usepackage{color}
+\usepackage{xcolor}
+%\usepackage{tikz}  %Figures
+\usepackage{float}
+%\usepackage{biblatex} % Bibliography management
+\usepackage{ifthen}
+\usepackage{bm}
+\usepackage{fix-cm} 
+\usepackage{url}
+\usepackage{marvosym} % coffe cup
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[framemethod=tikz]{mdframed}
+%\usepackage{cancel}
+\usepackage{ulem}
+\usepackage{dirtytalk}
+
+%----- Package options
+\setlist[enumerate,1]{label=\roman{*}), ref={\it\roman{*})}}
+
+
+%----- Create Fonts
+\DeclareMathAlphabet{\mathsfbd}{T1}{\sfdefault}{\bfdefault}{\itdefault}
+\SetMathAlphabet{\mathsfbd}{bold}{T1}{\sfdefault}{\bfdefault}{\itdefault}
+
+%\DeclareMathAlphabet{\mathsfit}{T1}{\sfdefault}{}{\itdefault}
+%\SetMathAlphabet{\mathsfit}{normal}{T1}{\sfdefault}{}{\itdefault}
+
+\DeclareMathAlphabet{\mathsfbdit}{T1}{\sfdefault}{\bfdefault}{\itdefault}
+\SetMathAlphabet{\mathsfbdit}{bold}{T1}{\sfdefault}{\bfdefault}{\itdefault}
+
+\DeclareMathAlphabet{\mathsfit}{T1}{\sfdefault}{\mddefault}{\sldefault}
+\SetMathAlphabet{\mathsfit}{bold}{T1}{\sfdefault}{\bfdefault}{\sldefault}
+
+%----- Coloring Commands
+\definecolor{graywork}{rgb}{0.25098039215,0.25098039215,0.25098039215}
+\definecolor{redwork}{rgb}{0.73,0.04,0.04}
+\definecolor{surely}{rgb}{0,0.6,0.8}
+\definecolor{applegreen}{rgb}{0.55, 0.71, 0.0}
+\definecolor{ao}{rgb}{0.0, 0.5, 0.0}
+\definecolor{orange}{rgb}{1.0,0.5,0.0}
+\DeclareRobustCommand{\green}[1]{{\color{ao}#1}}
+\DeclareRobustCommand{\blue}[1]{{\color{blue}#1}}
+\DeclareRobustCommand{\red}[1]{{\color{red}#1}}
+\DeclareRobustCommand{\redwork}[1]{{\color{redwork}#1}}
+\DeclareRobustCommand{\graywork}[1]{{\color{graywork}#1}}
+\DeclareRobustCommand{\csure}[1]{{\color{surely}#1}}
+\DeclareRobustCommand{\obsc}[1]{{\color{blue}#1}}
+\newcommand{\memph}[1]{{\color{blue}\bm{#1}}}
+\newcommand{\bemph}[1]{\emph{{\bf#1}}}
+
+%----- Environments
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{propos}[theorem]{Proposition}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{toprove}{To prove}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+\newtheorem{trick}{Trick}
+\newenvironment{try}{\paragraph{\redwork{\it Try:}}}{\hfill \redwork{End Try$\square?$}}
+\newtheoremstyle{commentStyle}%
+{3pt}% Space above
+{3pt}% Space below 
+{\itshape\color{blue}}% Body font
+{}% Indent amount
+{\bfseries\color{blue}}% Theorem head font
+{.}% Punctuation after theorem head
+{.5em}% Space after theorem head
+{}% Theorem head spec (can be left empty, meaning ‘normal’)
+\theoremstyle{commentStyle}
+\newtheorem{obs}{Comment}
+\newtheorem{correction}{Correction}
+\makeatletter
+    \def\@endtheorem{\hfill{\color{blue} {\bf End correction \Coffeecup\Coffeecup\Coffeecup}}\endtrivlist\@endpefalse }
+\makeatother
+
+\newtheoremstyle{workprogress}%
+{3pt}% Space above
+{3pt}% Space below 
+{} %{\color{redwork}}% Body font
+{}% Indent amount
+{\bfseries\color{redwork}}% Theorem head font
+{:}% Punctuation after theorem head
+{.5em}% Space after theorem head
+{}% Theorem head spec (can be left empty, meaning ‘normal’)
+
+\theoremstyle{workprogress}
+% \newtheorem{conjecture}{Theorem (conjecture)}
+% \makeatletter
+%     \def\@endtheorem{\hfill{\color{redwork} \Coffeecup\Coffeecup\Coffeecup}\endtrivlist\@endpefalse }
+% \makeatother
+%\newtheorem{maybe}{Work in progress}
+\newtheorem{workprogress}{Work in progress.}
+\makeatletter
+    \def\@endtheorem{\hfill{\color{redwork} {\bf End work in progress \Coffeecup\Coffeecup\Coffeecup}}\endtrivlist\@endpefalse }
+\makeatother
+% \surroundwithmdframed[linewidth=1pt,
+%      linecolor=redwork,
+%      bottomline=false,topline=false,rightline=false,
+%      innerrightmargin=0pt,innertopmargin=0pt,innerbottommargin=0pt,
+%      innerleftmargin=1em,% Distance between vertical rule & proof content
+%      skipabove=.5\baselineskip]{workprogress}
+
+\newcommand{\work}[1]{\redwork{\Coffeecup\Coffeecup} #1 \redwork{\Coffeecup\Coffeecup}}
+\newcommand{\hide}[1]{ \graywork{[ $\dagger \dagger$ #1 $\dagger\dagger$ ]} }
+\newcommand{\workc}[1]{\redwork{[ \Coffeecup \Coffeecup} \graywork{#1} \redwork{\Coffeecup\Coffeecup ] }}
+\newcommand{\wrong}[1]{{\color{red}\Coffeecup {\bf Wrong:}} #1 {\color{red}{\bf End Wrong.}\Coffeecup}}
+\newcommand{\surely}[1]{{\color{surely}\Coffeecup {\bf Surely:} #1 {\bf End surely.} \Coffeecup}}
+\newcommand{\maybe}[1]{{\color{orange}\Coffeecup {\bf Maybe:}} #1 {\color{orange}{\bf End maybe.}\Coffeecup}}
+%\newcommand{\try}[1]{{\color{orange}\Coffeecup {\bf Try:}} #1 {\color{orange}{\bf End Try.}\Coffeecup}}
+%\newcommand{\try}[1]{\redwork{\Coffeecup {\bf Try:}} #1 \redwork{{\bf End try.}\Coffeecup}}
+\newcommand{\todo}[1]{\redwork{[\Coffeecup\Coffeecup {\bf To do:} #1\Coffeecup\Coffeecup]\\}}
+\newcommand{\inprog}[1]{\redwork{{\bf [ \Coffeecup \Coffeecup  In progress:}} \graywork{#1} \redwork{\Coffeecup\Coffeecup{\bf ] }}}
+\newcommand{\ahw}[1]{\obsc{[{\bf AHW:} #1]}}
+\newcommand{\heur}[1]{\obsc{{\bf Heuristic:} #1}}
+\newcommand{\intuition}[1]{\heur{[#1]}}
+\newcommand{\argRemove}[1]{\obsc{{\bf Argument (to be removed?):} #1}}
+\newcommand{\referee}[1]{\red{{\bf Referee:}  #1}}
+\newcommand{\remove}[1]{\red{{\bf Remove:}  #1}}
+
+%----- Superindxing
+\newcommand{\sidx}[2]{#1^{(#2)}}
+\newcommand{\nth}[1]{#1^{(n)}}
+\newcommand{\kth}[1]{#1^{(k)}}
+\newcommand{\jth}[1]{#1^{(j)}}
+\newcommand{\ith}[1]{#1^{(i)}}
+
+%----- Parenthesis
+\newcommand{\set}[1]{\lbr #1 \rbr}
+\newcommand{\seq}[2]{\( #1\)_{#2}}
+\renewcommand{\(}{\left(}
+\renewcommand{\)}{\right)}
+\renewcommand{\[}{\left[}
+\renewcommand{\]}{\right]}
+\newcommand{\lbr}{\left\{} % left brace
+\newcommand{\rbr}{\right\}} % right brace
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\card}[1]{\##1}
+\newcommand{\pars}[1]{\left(#1\right)}
+\newcommand{\braces}[1]{\lbr #1 \rbr}
+\newcommand{\bracks}[1]{\[ #1 \]}
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+%----- Math Commands
+% Distributions
+\newcommand{\dunif}{\specialm{unif}}
+\newcommand{\dbeta}{\specialm{Beta}}
+\newcommand{\dgamma}{\specialm{Gamma}}
+\newcommand{\dnorm}{\specialm{Normal}}
+\newcommand{\dexp}{\specialm{Exp}}
+\newcommand{\dpois}{\speicalm{Pois}}
+\newcommand{\dmulti}{\specialm{Multi}}
+\newcommand{\law}{\specialm{Law}}
+
+% Constants and Special Functions
+\newcommand{\specialm}[1]{\mathtt{#1}} % Special font
+\newcommand{\eps}{\epsilon}
+\newcommand{\EMc}{\ensuremath{\Upupsilon}} % Euler-Mascheroni constant
+\newcommand{\Betaf}{\specialm{B}}
+\newcommand{\Gammaf}{\specialm{\Gamma}}
+\newcommand{\Leb}{\specialm{Leb}}
+\DeclareMathOperator*{\sgn}{sgn}
+\DeclareMathOperator*{\real}{Re}
+\newcommand{\idf}{\specialm{Id}}
+%\DeclareMathOperator*{\ker}{ker}
+
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\inv}{\specialm{Inv}}
+
+%Abbreviations
+\newcommand{\cadlag}{c\`adl\`ag }
+\newcommand{\uoc}{u.o.c.} %uniformly on compacts
+\newcommand{\const}{\specialm{c}}
+
+
+% Multivariate
+\renewcommand{\vec}[1]{\bm{#1}}
+\newcommand{\mat}[1]{\Op{#1}}
+\newcommand{\e}{\vec e}
+
+% Sets
+\newcommand{\N}{\ensuremath{\mathbb{N}}}  
+\newcommand{\Z}{\ensuremath{\mathbb{Z}}}  
+\newcommand{\R}{\ensuremath{\mathbb{R}}}
+\newcommand{\Rp}{\ensuremath{\mathbb{R_+}}}
+\newcommand{\C}{\ensuremath{\mathbb{C}}} 
+\newcommand{\Q}{\ensuremath{\mathbb{Q}}} 
+\newcommand{\M}{\ensuremath{\mathbb{M}}} %measure space
+\renewcommand{\S}{\ensuremath{\mathbb{S}}}
+\DeclareMathOperator*{\range}{rg}
+\DeclareMathOperator*{\supp}{supp}
+\DeclareMathOperator*{\convhull}{conv} % convex hull
+\DeclareMathOperator*{\acc}{acc}
+\DeclareMathOperator*{\weakacc}{w-acc}
+%\newcommand{\acc}{\specialm{acc}} % accumulation points
+\newcommand{\linearspan}{\specialm{Linear~Span}} 
+\renewcommand{\complement}[1]{#1^c}
+
+\newcommand{\restr}[2]{{
+  \left.\kern-\nulldelimiterspace 
+  #1 
+  \vphantom{\big|} 
+  \right|_{#2} 
+  }}% restriction
+
+\newcommand{\Ind}[1]{
+%\ifx&#1& 
+%\ensuremath{\mathbbm{1}}
+%\else
+\ensuremath{\mathbbm{1}_{#1}}
+%\fi
+} % Indicator function
+
+%\newcommand{\Bo}[1]{  % Borel sigma algebra
+%\ifx&#1&
+%\ensuremath{\mathscr{B}}
+%\else
+%\ensuremath{\mathscr{B}}(#1)
+%\fi
+%}
+
+\newcommand{\Bo}{\Borel}
+\newcommand{\Borel}{\mathcal{B}}
+
+
+% Toplogy
+\newcommand{\closure}[1]{\overline{#1}} % Closure
+\newcommand{\interior}[1]{\specialm{int}\left(#1\right)}
+\newcommand{\Tau}{\mathcal{T}}
+\newcommand{\boundary}{\partial}
+\newcommand{\pinfty}{\infty}
+\newcommand{\Kclosure}[1]{\overline{#1}} % one-point compactification
+\newcommand{\dist}{\specialm{d}} % distance
+\newcommand{\ball}{\specialm{B}}
+
+% Limits
+\newcommand\limin[1]{\operatorname{#1-}\lim}
+\newcommand{\ulim}{\limin{u}}
+\newcommand{\slim}{\limin{s}}
+\newcommand{\wlim}{\limin{w}}
+\newcommand{\wslim}{\limin{w^*}}
+\newcommand{\aslim}{\limin{a.s.}}
+\newcommand{\dlim}{\limin{d}}
+\newcommand{\plim}{\limin{P}}
+
+% Arrows
+\newcommand{\indist}{\specialm{d}}
+\newcommand{\TV}{\specialm{TV}}
+\newcommand{\inprob}{{\operatorname{P}}}
+\newcommand{\weakstar}{weak$^*$ }
+\newcommand{\strongto}{\underset{strongly}{\longrightarrow}}
+\newcommand{\strongtoas}[1]{\overset{#1}{\strongto}}
+\newcommand{\weakstarto}{\underset{\weakstar}{\longrightarrow}}
+\newcommand{\weakstartoas}[1]{\overset{#1}{\weakstarto}}
+\newcommand{\weakto}{\underset{weakly}{\longrightarrow}}
+\newcommand{\weaktoas}[1]{\overset{#1}{\weakto}}
+\newcommand{\disteq}{\underset{\indist}{=}}
+\newcommand{\distto}{\underset{\indist}{\longrightarrow}} % Weak convergence arrow.
+\newcommand{\disttoas}[1]{\overset{#1}{\distto}} % Weak convergence arrow.
+\newcommand{\probto}{\underset{\inprob}{\longrightarrow}} % convergence in probability
+\newcommand{\probtoas}[1]{\overset{#1}{\probto}} % convergence in probability as...
+\newcommand{\asto}{\underset{a.s.}{\longrightarrow}} % almost sure convergence
+\newcommand{\astoas}[1]{\overset{#1}{\asto}}% almost sure convergence as ....
+\newcommand{\eq}{=}
+\newcommand{\eqin}[1]{\underset{#1}{\eq}}
+\newcommand{\eqas}[1]{\overset{#1}{\eq}}
+\newcommand{\eqasin}[2]{\underset{#2}{\overset{#1}{\eq}}}
+
+\renewcommand{\le}{<}
+\newcommand{\lein}[1]{\underset{#1}{\le}}
+\newcommand{\leas}[1]{\overset{#1}{\le}}
+\newcommand{\leasin}[2]{\underset{#2}{\overset{#1}{\le}}}
+
+\renewcommand{\ge}{>}
+\newcommand{\gein}[1]{\underset{#1}{\ge}}
+\newcommand{\geas}[1]{\overset{#1}{\ge}}
+\newcommand{\geasin}[2]{\underset{#2}{\overset{#1}{\ge}}}
+
+%\newcommand{\le}{<}
+%\neqcommand{\ge}{>}
+\newcommand{\aseq}{\underset{a.s.}{=}} % almost sure eq
+\newcommand{\asleq}{\underset{a.s.}{\leq}}
+\newcommand{\asgeq}{\underset{a.s.}{\geq}}
+\newcommand{\asle}{\underset{a.s.}{\le}}
+\newcommand{\asge}{\underset{a.s.}{\ge}}
+\newcommand{\toas}[1]{\overset{#1}{\longrightarrow}} % to as
+\newcommand{\intoas}[2]{\toasin{#2}{#1}}
+\newcommand{\toasin}[2]{\underset{#2}{\overset{#1}{\longrightarrow}}}
+\newcommand{\astoin}[2]{\toasin{#1}{#2}}
+\newcommand{\toin}[1]{\underset{#1}{\longrightarrow}}
+\newcommand{\leqin}[1]{\underset{#1}{\leq}}
+\newcommand{\geqin}[1]{\underset{#1}{\geq}}
+\newcommand{\stochleq}{\underset{stoch.}{\leq}}
+\newcommand{\stochgeq}{\underset{stoch.}{\geq}}
+\newcommand{\cleq}{\preccurlyeq} % leq up to a constant c
+\newcommand{\cgeq}{\succcurlyeq} % geq up to a constant c
+\newcommand{\ceq}{\asymp} % eq up to a constant c
+
+
+% Probability
+\renewcommand{\P}{\ensuremath{\mathbbm{P}}} % Probability
+\newcommand{\Pk}{\specialm{P}}
+\newcommand{\E}{\ensuremath{\mathbbm{E}}}  % Exptectation
+\newcommand{\given}[1]{\ensuremath{\vert #1}} % Conditional Probability
+\newcommand{\PPP}{\ensuremath{\mathcal{P}}}  % Poisson Point Process
+\newcommand{\Var}{\ensuremath{\mathbbm{Var}}} % Variance
+\newcommand{\Cov}{\ensuremath{\mathbbm{Cov}}} % Covariance
+\newcommand{\stp}[1]{\(#1\)_{t\geq 0}} % Stochastic Process #1
+\newcommand{\F}{\mathscr{M}}  % Filtration 
+\newcommand{\G}{\mathscr{G}}  % Sigma algebra for probability spaces
+%\newcommand{\QVar}[1]{\mint{#1}{#1}} % Quadratic variation (bracket notation)
+%\newcommand{\QCoVar}[2]{\mint{#1}{#2}} % Quadratic covariation
+\newcommand{\pQV}[1]{\left\langle #1 \right\rangle} % Quadratic variation (bracket notation)
+\newcommand{\pQCV}[2]{\mint{#1}{#2}} % Quadratic covariation
+\newcommand{\QV}[1]{\[#1\]} % Bracket process
+\newcommand{\QCV}[2]{\[#1,#2\]} % Cobracket process
+\newcommand{\indep}{\perp}% Independence
+\newcommand{\rv}[1]{\mathcal{#1}} % Random variable
+\newcommand{\Erv}{\rexp} % Exponential random variable
+\newcommand{\cemetery}{\mathtt{\Delta}} % Cemetery point
+\newcommand{\shift}{\specialm{S}}
+\newcommand{\traj}{}
+\newcommand{\SkoTop}{\specialm{J_1}} 
+\newcommand{\SkoSpace}[1]{\specialm{D}(#1)}
+
+% Metric-space leraning
+
+%--- Gromov-Hausforff topologies
+\newcommand{\MPIS}{\mathbb{X}} % Measure-preserving isometry classes with proba measures.
+\newcommand{\Xp}{\MPIS_1} % metric measure space with probability measure
+\newcommand{\Xbf}{\MPIS} % metric measures spaces with boundedly finite measures
+\newcommand{\Xhb}{\MPIS_{HB}} % Heine-Borel metric measure spaces
+\newcommand{\Xk}{\MPIS_{K}}  % Compact metric measure space, finite measure
+\newcommand{\Xarc}{\MPIS_{arc}} % Arch-length metric measure space with probability measure.
+\newcommand{\mpi}[1]{\mathcal{#1}} % element of \MPIS
+\newcommand{\rmpi}[1]{\bm {\mathcal{#1}}} % random mpi
+\newcommand{\lm}{\specialm{m}} % Lower-mass
+\newcommand{\dM}{\Op R} % Distance Matrix
+\newcommand{\Mani}{S} % Manifold / metric space / Sierpinski
+\newcommand{\Hm}{\specialm{H}} % Hausdorff measure
+\newcommand{\qpath}{\vec \gamma}
+\newcommand{\pathi}{\gamma}
+\newcommand{\qgeod}{\qpath^*}
+\newcommand{\geodi}{\pathi^*}
+\newcommand{\gromovto}{\underset{Gw}{\longrightarrow}}
+\newcommand{\gromovHauto}{\underset{GHw}{\longrightarrow}}
+\newcommand{\gromovtoas}[1]{\overset{#1}{\underset{Gw}{\longrightarrow}}}
+\newcommand{\gromovHaustoas}[1]{\overset{#1}{\underset{GHw}{\longrightarrow}}}
+
+% Random Variables
+\newcommand{\runif}{\specialm{U}}
+\newcommand{\rexp}{\specialm{E}}
+\newcommand{\rnorm}{\speicalm{N}}
+\newcommand{\rpois}{\specialm{P}}
+
+
+% Functional Analysis
+\newcommand{\fix}{\specialm{Fix}} % Fix space
+\newcommand{\LOps}[1]{\mathcal{L}(#1)} % Linear Operators 
+\newcommand{\Cconj}[1]{\overline{#1}} % Complex conjugate
+\DeclarePairedDelimiterX{\IP}[2]{\langle}{\rangle}{#1, #2} % Inner product operator
+\DeclareMathOperator*{\adj}{\ensuremath{\mathtt {adj}}} % adjoint
+\newcommand{\norm}[1]{\ensuremath{\left\lVert #1 \right\rVert}} % Norm
+\newcommand{\Op}[1]{\mathbf{#1}} % operator
+\newcommand{\T}{\Op{T}} % semigroup T
+\newcommand{\A}{\Op{A}} % generator A
+\newcommand{\Id}{\Op{I}} % identity operator
+\newcommand{\Res}{\Op{R}}
+\newcommand{\Proj}{\Op{P}}
+\newcommand{\Pj}{\Proj}
+\newcommand{\cA}{\ensuremath{\closure{\Op {A}}}} %closure of generator
+\newcommand{\D}{\ensuremath{\mathcal{D}}} % domain of operator
+\newcommand{\Banach}[1]{\mathbb{#1}}
+\newcommand{\B}{\Banach{B}} % Banach space
+\newcommand{\Hb}{\Banach{H}} % Hilbert space
+\DeclareMathOperator*{\rad}{\ensuremath{\mathtt {rad}}} % radious
+\DeclareMathOperator*{\grb}{\ensuremath{\omega_0}} % growth bound
+\DeclareMathOperator*{\spe}{\ensuremath{\sigma}} % spectrum
+\DeclareMathOperator*{\res}{res} % resolvent
+\DeclareMathOperator*{\speb}{s} % spectral bound
+\newcommand{\dual}[1]{#1^{*}}
+\DeclareMathOperator*{\trace}{\specialm{Trace}} % trace
+
+% Calculus
+\newcommand{\der}[1]{\frac{d}{d#1}} % derivative
+\newcommand{\pder}[1]{\frac{\partial }{\partial #1}} % partial derivative
+\newcommand{\dif}[1]{\hspace{3pt}d#1}
+\newcommand{\bO}{\mathcal{O}} %Big O notation
+\newcommand{\lo}{o} %Little o notation
+\DeclareMathOperator*{\Cmodulus}{w_C} % modulus of continuity
+\DeclareMathOperator*{\Dmodulus}{w_D}
+\DeclareMathOperator*{\inverse}{Inv}
+\newcommand{\upb}[1]{\overline{#1}} % upperbound of a variable / function
+\newcommand{\lowb}[1]{\underline{#1}} % lowerbound of a variable / function
+\newcommand{\minv}[1]{{#1}_{min}} % min value (of a variable/parameter)
+\newcommand{\maxv}[1]{{#1}_{max}} % max value (of a variable/parameter)
+%\newcommand{\adj}{'}
+
+
+% Spaces
+\newcommand{\polys}{\specialm{Pol}}
+\newcommand{\sPM}{\ensuremath{\specialm{PM}}} % space of probability measures
+\newcommand{\sM}{\ensuremath{\specialm{M}}} % space of measures
+\newcommand{\mint}[2]{\left\langle #1 , #2 \right\rangle}
+\newcommand{\Lp}[1]{\specialm{L}^{#1}} % Lp spaces
+\newcommand{\lp}[1]{\specialm{l}_{#1}} % lp space
+\newcommand{\bbf}{\specialm{\bar{B}}} % Bounded Borel functions
+\newcommand{\bof}{\specialm{B}} % Borel functions
+\newcommand{\stf}{\specialm{Step}} % step functions on a interval
+\newcommand{\spf}{\specialm{S}} % simple functions on measurable space
+\newcommand{\cbf}{\specialm{\bar{C}}} % continuous bounded functions
+\newcommand{\czf}{\specialm{C_0}} % Continuous vanishing at infity
+\newcommand{\cvf}{\specialm{C_0}} % Continuous vanishing at infity
+\newcommand{\cf}{\specialm{C}} % Cotinuous functions
+\newcommand{\cdf}[1]{\specialm{C^{#1}}} % Continuously differentiable functions
+\newcommand{\cbdf}[1]{\specialm{\cbf^{#1}}} % Continuously differentiable functions bounded
+\newcommand{\czdf}[1]{\specialm{C^{#1}_0}} % Continuously differentiable functions vanishing
+\newcommand{\cKf}{\specialm{C_K}} % Continuous functions with compact support
+\newcommand{\cKdf}[1]{\specialm{C^{#1}_K}} % Continuous diferentiable functions with compact support
+\newcommand{\bvf}{\specialm{BV}} % Functions of bounded variation.
+
+%Partitions and Coalescence
+\newcommand{\Rho}{\ensuremath{\mathcal{P}}} % \Rho, random element in PS_[0,1]
+\newcommand{\PS}[1]{\mathscr{P}_{#1}} % Partitions on #1
+\newcommand{\PSC}[2]{\PS{#1}(#2)}
+\newcommand{\AF}[1]{\mbox{\ensuremath{\lvert #1 \rvert}}}  % Asymptotic frequency
+\newcommand{\DAF}[1]{\mbox{\ensuremath{{\lvert #1\rvert}^{\downarrow}}}} % Decreasing asymptotic frequencies
+\newcommand{\DAFi}[2]{\mbox{\ensuremath{{\lvert #1\rvert}^{\downarrow}_{#2}}}} % ith element of DAF
+\newcommand{\LAF}[1]{\mbox{\ensuremath{\lvert #1 \rvert}}} % Asymptotic frequencies ordered by least elements
+\newcommand{\LAFi}[2]{\mbox{\ensuremath{{\lvert #1 \rvert}_{#2}}}} % ith element of LAF
+\newcommand{\s}[1]{\sigma(#1)} % Permutation
+\newcommand{\si}[1]{\sigma^{-1}(#1)} % Inverse permutation
+\newcommand{\dis}[2]{\delta_m(#1,#2)} % distance function
+\newcommand{\Pio}{\Pi^{\downarrow}} % Ordered partition
+\newcommand{\pio}{\pi^{\downarrow}}
+\newcommand{\PSo}[1]{\mathscr{P}^{\downarrow}_{#1}}
+\DeclareMathOperator{\coag}{Coag} % Coagulation operator (single)
+\DeclareMathOperator*{\coags}{CO}  % Multiple Coagulation operator
+\newcommand{\tPi}{\widetilde{\Pi}}
+\newcommand{\tpi}{\tilde{\pi}}
+\newcommand{\mPi}{\mathbb{\Pi}}
+\newcommand{\ze}{\mathbf{0}}
+
